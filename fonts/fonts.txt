@@ -1,0 +1,3 @@
+palm.woff2 is a narrowed, light cut made from Newsreader. Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader).
+sans.woff2 is a subset of Host Grotesk. Copyright 2023 The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk).
+Both are under the SIL Open Font License 1.1, see OFL.txt.

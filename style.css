@@ -1,0 +1,95 @@
+@font-face{font-family:Palm;src:url(fonts/palm.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Label;src:url(fonts/sans.woff2) format("woff2");font-display:swap}
+@view-transition{navigation:auto}
+/* --u is the measure of everything: one hundredth of a phone screen, and about half of that on a wide screen. */
+:root{--sv:100svh;color-scheme:light;--paper:#f4f5ef;--ink:#0d0e0c;--rule:#8f908c;--soft:#5d5e59;--u:1vw;--g:3.45vw;--bar:40px;--label:clamp(10.5px,2.7vw,13px);--say:calc(8.2*var(--u))}
+@media(min-width:760px){:root{--u:clamp(4.2px,.52vw,10px);--g:clamp(18px,1.6vw,36px);--bar:48px}}
+/* In a window as tall as the whole page, such as Google's or an embedded frame, a screen counts as 760 pixels. */
+.tall{--sv:760px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 Label,Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ul,ol,figure,b{margin:0;padding:0;font:inherit}ul,ol{list-style:none}img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button,summary{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+b{text-transform:uppercase}.label,header,.see,.foot{font:var(--label)/1.35 Label,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.line-link,[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+.say,.big,.career b,.year,nav[aria-label=Main] a,.list li,.index li,.roll b,.tiles b,.items li,.links{font-family:Palm,"Times New Roman",serif}
+.say{font-size:var(--say);line-height:.835;text-align:center;white-space:nowrap}.say .line{display:block;padding:.09em 0 .03em;margin:-.09em 0 -.03em}.say .line>span{display:inline-block}
+.big{font-size:clamp(38px,calc(9.6*var(--u)),92px);line-height:.9;text-wrap:balance}
+
+header{position:fixed;z-index:20;inset:0 0 auto;height:var(--bar);display:flex;justify-content:space-between;align-items:center;padding:0 var(--g);border-bottom:1px solid var(--rule);background:var(--paper)}header>a,summary{line-height:var(--bar)!important;position:relative;z-index:2}summary{list-style:none;padding-left:40px}summary::-webkit-details-marker{display:none}
+nav[aria-label=Main]{position:fixed;inset:0;height:100dvh;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;text-transform:none;letter-spacing:0}nav[aria-label=Main]::before{content:"";position:absolute;inset:0 0 auto;height:var(--bar);border-bottom:1px solid var(--rule)}nav[aria-label=Main] a{font-size:clamp(38px,calc(11*var(--u)),84px);line-height:.95;padding:7px 20px;text-decoration:none}nav[aria-label=Main] a:nth-child(odd){text-transform:uppercase}nav[aria-label=Main] a:hover{opacity:.5}
+[open] nav[aria-label=Main] a{animation:up .7s calc(var(--n,0)*50ms) cubic-bezier(.2,.8,.2,1) backwards}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+main{padding-top:var(--bar)}main>section{overflow-x:clip}
+
+/* Photographs are cut by the edge they stand on. They open from that edge, and drift at their own speed. */
+.ph{position:absolute;overflow:hidden;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transform:translate3d(0,calc(var(--y,0)*1px),0)}.ph>*{object-position:var(--at,50% 50%);filter:grayscale(1)}.ph>video{filter:none}.left{left:0}.right{right:0}.behind>*{opacity:.62} 
+/* One large picture that opens with the scroll and changes between frames of the same film. */
+.cut{width:100%;background:var(--ink)}.cut>img{position:absolute;inset:0}.cut>img:not(:first-child){visibility:hidden}.cut.run>img{visibility:hidden}.cut.run>img.on{visibility:visible}.sheet:has(.cut) .see{color:#fff}.cut::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#0009);pointer-events:none}
+@media(min-width:760px){.cut{width:calc(60*var(--u));height:calc(var(--wide)*var(--u))}.sheet:has(.cut) .see{color:inherit}.cut::after{content:none}.cut.right{width:calc(51*var(--u))}}
+.moves .ph{transition:clip-path 1.3s cubic-bezier(.2,.75,.15,1);clip-path:inset(0)}.moves .ph>*{transition:scale 1.8s cubic-bezier(.2,.75,.15,1)}.moves .ph.right:not(.in){clip-path:inset(0 0 0 100%)}.moves .ph.left:not(.in){clip-path:inset(0 100% 0 0)}.moves .ph:not(.in)>*{scale:1.25}.moves .ph.cut{transition:none;clip-path:inset(calc(var(--o,0)*22%) calc(var(--o,0)*46%) 0 0)}.moves .ph.cut.right{clip-path:inset(calc(var(--o,0)*22%) 0 0 calc(var(--o,0)*46%))}.moves .ph.cut>*{transition:none;scale:none}.moves .cut>img.on{animation:push 2.4s linear both}@keyframes push{from{transform:scale(1)}to{transform:scale(1.09)}}.still-all .cut>img.on{animation-play-state:paused}
+/* The lines of a sentence come in from both sides and meet when the sentence reaches the middle. */
+.moves .say .line>span{transform:translate3d(calc(var(--in,0)*var(--dir,1)*1vw),0,0)}
+.moves h1.say .line>span{animation:meet 1.5s cubic-bezier(.2,.75,.15,1) backwards}@keyframes meet{from{opacity:0;transform:translate3d(calc(var(--dir,1)*34vw),0,0)}}
+.sheet{position:relative;height:calc(195*var(--u) - var(--bar));min-height:calc(var(--sv) - var(--bar));border-bottom:1px solid var(--rule)}.sheet>.say{position:absolute;left:0;right:0;top:37.5%;z-index:1}.first>.say{top:30.2%}.cover{position:absolute;inset:0;z-index:3}
+.see{position:absolute;z-index:2;left:var(--g);bottom:14px}.sheet:has(.ph.left[style^="bottom"]) .see{left:auto;right:var(--g)}.cover:hover~.see{text-decoration:underline;text-underline-offset:.35em}
+@media(min-width:760px){.sheet{height:max(var(--sv),calc(108*var(--u)));min-height:0}.sheet>.say{top:36%}.first{height:calc(max(var(--sv),108*var(--u)) - var(--bar))}.first>.say{top:32%}}
+
+/* The big scenes. Each is a tall section whose page stays on screen while the scroll moves the camera (see site.js). */
+.moves :is(.opening,.tunnel,.letters,.burst){position:relative}.moves :is(.opening,.tunnel,.letters,.burst)>.page{position:sticky;top:var(--bar);height:calc(var(--sv) - var(--bar));overflow:hidden;contain:paint}
+.moves .opening{height:800svh}.moves .tunnel{height:680svh}.moves .ocean{height:420svh}.moves .burst{height:520svh}.moves .finale{height:330svh}
+/* 1. Pictures fly past, the sentence comes together, then the camera moves on along a road of years to the CV. */
+.moves .first{position:absolute;inset:0;height:auto;min-height:0;border:0}.fly,.idle{display:none}.moves :is(.fly,.idle){display:block}.idle>img{--w:44}:is(.fly,.idle)>img{position:absolute;left:50%;top:50%;width:calc(var(--w)*var(--u));height:calc(var(--w)*var(--u)*1.2);margin:calc(var(--w)*var(--u)*-.6) 0 0 calc(var(--w)*var(--u)*-.5);visibility:hidden;will-change:transform,opacity;filter:grayscale(1)}.moves :is(.fly,.idle)>.wide{width:calc(var(--w)*var(--u)*1.35);height:calc(var(--w)*var(--u)*1.0125);margin:calc(var(--w)*var(--u)*-.506) 0 0 calc(var(--w)*var(--u)*-.675)}.moves .first .ph{clip-path:none;transition:none;will-change:transform,opacity}.moves .first .ph>*{scale:1;transition:none}.moves .first h1.say .line>span{animation:none}.moves .first>.say .line{transform-origin:50% 50%}
+.moves .cv{position:absolute;inset:0}.moves .mark{position:absolute;left:0}.years{display:none}.moves .years{display:block;position:absolute;inset:0}.years canvas,.letters canvas{position:absolute;inset:0;width:100%;height:100%}
+.post{position:absolute;left:50%;top:0;width:calc(44*var(--u));height:calc(56*var(--u));margin:calc(-28*var(--u)) 0 0 calc(-22*var(--u));visibility:hidden;will-change:transform,opacity}
+.stop{position:absolute;left:var(--g);right:var(--g);bottom:18px;font-family:Palm,serif;opacity:0;transform:translate3d(0,40px,0);transition:opacity .35s,transform .7s cubic-bezier(.2,.75,.15,1);border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.stop b{font-size:clamp(40px,calc(11.5*var(--u)),110px);line-height:.84}.stop .label{text-align:right;flex:none;max-width:40%;padding-top:4px}.stop.on{opacity:1;transform:none}.stop.gone{transform:translate3d(0,-40px,0)}
+.sheet-cv{position:relative;min-height:calc(var(--sv) - var(--bar));display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px var(--g);border-bottom:1px solid var(--rule)}.moves .sheet-cv{position:absolute;inset:0;min-height:0;visibility:hidden}.moves .sheet-cv .ph{clip-path:none;transition:none}.moves .sheet-cv .ph>*{scale:1}.moves .year{visibility:hidden}.cv .ph{top:0}.moves .sheet-cv li{will-change:transform}
+/* 2. A corridor of film pictures with a film at its end. */
+.tunnel>.page{position:relative;height:calc(var(--sv) - var(--bar))}.world{position:absolute;inset:0}.moves .world{transform-style:preserve-3d;will-change:transform}.wall{display:none}.moves .wall{display:block;position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:visible;opacity:0}.end{position:absolute;inset:0;overflow:hidden;background:#000}.end video{object-position:52% 40%}.ahead{position:absolute;inset:36% 0 auto;z-index:2}html:not(.moves) .ahead{display:none}
+.arrived{position:absolute;inset:0;z-index:3;color:#fff;background:#0005}.moves .arrived{visibility:hidden}.arrived .say{position:absolute;left:0;right:0;top:54%}
+/* 3. Giant letters with a film inside. The camera goes in through a letter, and out again at the end. */
+.letters>.page{position:relative;height:calc(var(--sv) - var(--bar));overflow:hidden}.letters video{position:absolute;inset:0}.shade{position:absolute;inset:0;background:#000;opacity:0}.letters canvas{z-index:2}html:not(.moves) .letters canvas,html:not(.moves) .finale{display:none}.finale{border-top:1px solid var(--rule)}
+/* 4. Behind the scenes: a pile that bursts, and comes back as a wall. */
+.burst{border-bottom:1px solid var(--rule)}.burst .say{padding:40px 0}.moves .burst .say{position:absolute;inset:36% 0 auto;padding:0}.burst ul{display:grid;grid-template-columns:repeat(10,1fr)}.moves .burst ul{display:block}.moves .burst li{position:absolute;left:0;top:0;will-change:transform;overflow:hidden}
+@media(max-width:759px){.burst ul{grid-template-columns:repeat(5,1fr)}}
+
+/* The career list, also used on the About page. */
+.year{font-size:clamp(96px,calc(33*var(--u)),300px);line-height:.72;margin-left:-.03em;font-variant-numeric:lining-nums;position:relative;z-index:1}.year:empty{display:none}
+.career li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding:clamp(5px,.95svh,12px) 0 clamp(4px,.75svh,10px);font:var(--label)/1.25 Label,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase}.career li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--rule)}.career b{font-size:clamp(25px,calc(6.6*var(--u)),58px);line-height:.88;letter-spacing:0;grid-row:1;grid-column:1}.career span:first-child{grid-row:1;grid-column:2}.career span:last-child{grid-column:1/-1;color:var(--soft)}
+@media(min-width:760px){.career li{grid-template-columns:2fr 3fr auto}.career span:last-child{grid-column:2;grid-row:1}.career span:first-child{grid-column:3}}
+
+.list{position:relative;padding:16px var(--g) calc(20*var(--u));border-bottom:1px solid var(--rule)}.list ol{position:relative;z-index:1;margin-top:calc(26*var(--u))}.list li{font-size:clamp(33px,calc(9.4*var(--u)),92px);line-height:.88}.list li a{display:block;padding:calc(2.6*var(--u)) 0;border-top:1px solid var(--rule)}.list li a:hover{opacity:.5}
+.moves .list li{transition:opacity .8s,transform 1s cubic-bezier(.2,.75,.15,1)}.moves .list li:not(.in){opacity:0;transform:translateY(46px)}.swap>*{position:absolute;inset:0;visibility:hidden}.swap>.now,.swap>:first-child:not(:has(~.now)){visibility:visible}
+
+/* A clip that opens from the edge to the whole screen. The sentence is black on paper and white on the picture. */
+.grow{position:relative;border-bottom:1px solid var(--rule)}.hold{display:block;position:relative;height:calc(var(--sv) - var(--bar));overflow:clip}.hold>.see{z-index:auto}.hold>.say,.open>.say{position:absolute;left:0;right:0;top:56%}.open{position:absolute;inset:0;color:#fff}.open>:is(img,video){transform:translate3d(var(--sx,0),var(--sy,0),0);object-position:var(--at);position:absolute;inset:0}.open::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:.34}.open>:is(.say,.see){z-index:2}
+.moves .grow{height:230svh}.moves .grow .hold{position:sticky;top:var(--bar)}.moves .open{clip-path:inset(var(--t,0) var(--r,0) var(--b,0) var(--l,0));will-change:clip-path}
+
+.rolls{border-bottom:1px solid var(--rule)}.rolls .page{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:calc(var(--sv) - var(--bar));padding:16px 0 18px;overflow:clip}.rolls .label{padding:0 var(--g)}.roll .label{padding:0;display:block;color:var(--soft);margin-top:3px}
+.roll{display:flex;gap:2px;width:max-content}.roll li{flex:none;width:min(74vw,calc((calc(var(--sv)/2) - 92px)*4/3),620px)}.roll .pic{display:block;aspect-ratio:4/3;overflow:hidden;background:#ddded8;margin-bottom:9px}.roll b{display:block;white-space:nowrap;font-size:clamp(25px,calc(6.6*var(--u)),46px);line-height:.85;padding-left:var(--g)}.roll .label{padding-left:var(--g)}
+.moves .rolls{height:420svh}.moves .rolls .page{position:sticky;top:var(--bar);height:calc(var(--sv) - var(--bar))}.moves .roll{will-change:transform}html:not(.moves) .rolls .page{overflow-x:auto}
+
+/* All names. The one in the middle of the screen is black, and its picture stands behind it. */
+.index{position:relative;padding:16px var(--g) calc(40*var(--u));border-bottom:1px solid var(--rule)}.index ul{position:relative;z-index:1;margin-top:calc(-40*var(--u));padding-top:calc(6*var(--u))}.index li{font-size:clamp(40px,calc(11.6*var(--u)),104px);line-height:.86;text-align:center}.index a{display:block;padding:.06em 0}.moves .index a{color:#80817b;transition:color .25s}.moves .index .now{color:var(--ink)}
+.still{display:block;position:sticky;top:calc(calc(var(--sv)/2) - 31*var(--u));width:calc(62*var(--u));height:calc(62*var(--u));margin:calc(20*var(--u)) auto 0;overflow:hidden}.still img{filter:grayscale(1);opacity:.42}.still img[src=""]{visibility:hidden}
+
+.tape{padding:0;border-bottom:1px solid var(--rule);height:calc(92*var(--u))}.reel{display:flex;gap:2px;height:100%;overflow-x:auto;scrollbar-width:none;cursor:grab}.reel::-webkit-scrollbar{display:none}.reel.held{cursor:grabbing}.reel li{flex:none;height:100%}.reel :is(img,video){width:auto;pointer-events:none}.reel img{filter:grayscale(1)}
+.still-all nav a{animation-play-state:paused!important}
+
+.sheet>.label{position:absolute;left:var(--g);top:16px;z-index:1}.clients{height:auto;min-height:calc(var(--sv) - var(--bar));display:grid;align-items:center;padding:70px 0}.clients>.say{position:relative;top:auto;font-size:calc(7.7*var(--u));line-height:.95}
+.about{height:auto;min-height:calc(var(--sv) - var(--bar));padding:calc(70*var(--u)) 0 calc(22*var(--u))}.about>.say{position:relative;top:auto}.text{max-width:34em;font-size:clamp(15px,3.9vw,18px)}.about .text{margin:calc(9*var(--u)) auto 0;padding:0 var(--g)}.text p+p{margin-top:1.1em}
+footer{position:relative;min-height:calc(var(--sv) - var(--bar));display:flex;flex-direction:column;justify-content:center;gap:calc(9*var(--u));padding:calc(52*var(--u)) 0 70px;overflow:clip}footer .ph{top:0}.links{display:flex;flex-direction:column;align-items:center;font-size:clamp(28px,calc(7*var(--u)),60px);line-height:.95}.links a{padding:7px 20px}.links a:nth-child(even){text-transform:uppercase}.links a:hover{opacity:.5}.was{text-align:center;color:var(--soft)}.foot{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-between;padding:0 var(--g)}.foot>*{padding:12px 0}
+
+/* For people whose device asks for less motion. */
+.play-all{position:fixed;z-index:15;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:17px 26px;white-space:nowrap}
+
+/* The other pages */
+.top{padding:calc(20*var(--u)) var(--g) calc(12*var(--u));text-align:center}.top>p{margin:14px auto 0}.top .label a{padding:10px 0}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding:0 var(--g) 26px}.tabs a{padding:11px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(160px,19vw)),1fr));gap:30px 2px}.tiles .pic{display:block;aspect-ratio:1.15;overflow:hidden;margin-bottom:9px}.tiles img{filter:grayscale(1);transition:scale 1.2s cubic-bezier(.2,.75,.15,1)}.tiles a:hover img{scale:1.06}.tiles b{display:block;font-size:clamp(20px,5.7vw,24px);line-height:.88;padding:0 var(--g)}.tiles .label{display:block;color:var(--soft);padding:4px var(--g) 0}main>.tiles{padding-bottom:calc(24*var(--u))}
+.photos{columns:4;column-gap:2px;padding-bottom:calc(24*var(--u))}.photos li{margin-bottom:2px;break-inside:avoid}.photos img{height:auto}
+.block{padding:16px var(--g) calc(20*var(--u));border-top:1px solid var(--rule)}.block>h2{margin-bottom:calc(8*var(--u))}.block .tiles{margin:0 calc(-1*var(--g))}.block .big{line-height:.92}
+.items{padding:0 var(--g) calc(24*var(--u))}.items li{border-top:1px solid var(--rule);font-size:clamp(29px,calc(7.4*var(--u)),60px);line-height:.88;padding:11px 0 9px}.items li:nth-child(odd){text-transform:uppercase}
+main>figure{max-width:1500px;margin:0 auto calc(12*var(--u))}figcaption{display:flex;justify-content:space-between;gap:20px;padding:11px var(--g) 0}figcaption span{color:var(--soft)}.film{height:auto;max-height:calc(var(--sv) - 150px);aspect-ratio:16/9;background:#000;object-fit:contain}.out{display:block;position:relative;aspect-ratio:2.2;color:#fff}.out img{filter:grayscale(1)}.play{position:absolute;inset:0;display:grid;place-content:center;background:#0005;font:clamp(28px,8vw,60px)/1 Palm,serif;text-transform:uppercase}
+@media(min-width:760px){.tiles b{font-size:clamp(22px,2.1vw,34px)}}
+@media(max-width:759px){.tiles{grid-template-columns:1fr 1fr}.photos{columns:2}}
+@media(prefers-reduced-motion:reduce){html:not(.moves){scroll-behavior:auto}html:not(.moves) nav a{animation:none!important}@view-transition{navigation:none}}
