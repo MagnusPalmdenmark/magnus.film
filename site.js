@@ -1,14 +1,14 @@
-// Movement for every page. The pages are complete without it, and it stays off for people who ask for less motion.
-// Someone whose device asks for less motion sees a still page and a button that starts the movement. That choice is remembered.
-let page,chosen=false;try{chosen=localStorage.getItem('movement')==='on'}catch{}
+// Movement for every page. The pages are complete without it, and it starts by itself on every visit.
+// Someone whose device asks for less motion gets a pause button in sight. It gives them the still page until they press play or close the tab.
+let page,paused=false;try{paused=sessionStorage.getItem('movement')==='off'}catch{}
 function start(broken){
   page?.abort();page=new AbortController();const {signal}=page,on=(t,e,f,o)=>t.addEventListener(e,f,{signal,...o}),end=f=>signal.addEventListener('abort',f);
-  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement,less=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=innerHeight>1700&&innerHeight>innerWidth*2.6,calm=broken||tall||less&&!chosen;
+  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement,less=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=innerHeight>1700&&innerHeight>innerWidth*2.6,calm=broken||tall||less&&paused;
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),BAR=$('header').offsetHeight;
   root.classList.toggle('moves',!calm);root.classList.toggle('tall',tall);
   on(window,'resize',()=>{if((innerHeight>1700&&innerHeight>innerWidth*2.6)!==tall)start()});
-  const wish=()=>{chosen=true;try{localStorage.setItem('movement','on')}catch{}scrollTo({top:0,behavior:'instant'});start()};
-  $('.play-all')?.remove();if(calm&&less&&!broken&&!tall){const b=document.createElement('button');b.className='play-all label';b.textContent='Play movement';document.body.append(b);on(b,'click',wish)}
+  const wish=()=>{paused=!paused;try{sessionStorage.setItem('movement',paused?'off':'on')}catch{}scrollTo({top:0,behavior:'instant'});start()};
+  $('.play-all')?.remove();if(less&&!broken&&!tall){const b=document.createElement('button');b.className='play-all label'+(calm?'':' quiet');b.textContent=calm?'Play movement':'Pause movement';document.body.append(b);on(b,'click',wish)}
 
   // The menu closes after a choice, or with Escape.
   const menu=$('header details');all('nav[aria-label=Main] a').forEach((a,n)=>a.style.setProperty('--n',n));
@@ -21,7 +21,7 @@ function start(broken){
   const watch=new IntersectionObserver(es=>{for(const e of es)seen[e.isIntersecting?'add':'delete'](e.target);run()},{threshold:.05});
   // Their first picture loads a few screens ahead.
   const soon=new IntersectionObserver(es=>{for(const {isIntersecting,target:v} of es)if(isIntersecting){soon.unobserve(v);if(v.dataset.poster){v.poster=v.dataset.poster;delete v.dataset.poster}}},{rootMargin:'250% 0px'});clips.forEach(v=>soon.observe(v));end(()=>soon.disconnect());
-  clips.forEach(v=>watch.observe(v));end(()=>watch.disconnect());on(button,'click',()=>{if(calm&&less)return wish();moving=!moving;run();ask?.()});run();
+  clips.forEach(v=>watch.observe(v));end(()=>watch.disconnect());on(button,'click',()=>{if(less&&!broken&&!tall)return wish();moving=!moving;run();ask?.()});run();
 
   // Photographs open from their edge, and the lines of a list rise, the first time they are seen.
   const arrive=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');arrive.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
